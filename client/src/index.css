@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+
+/* `dark:` variant follows the .dark class on <html> (set by the theme store). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+  --color-brand-900: #312e81;
+  --color-brand-950: #1e1b4b;
+  /* Card / panel / popover background. */
+  --color-surface: #ffffff;
+  --color-overlay: rgb(15 23 42 / 0.4);
+}
+
+/*
+ * Dark theme. Instead of sprinkling `dark:` on every element, the palette itself is
+ * remapped: slate is inverted (light text, dark backgrounds) and each accent colour's
+ * light tints (50-300) become dark tints while its dark shades (600-900) get lighter.
+ * Solid accents (400/500) are unchanged, so badges, buttons and charts keep their hue.
+ */
+.dark {
+  color-scheme: dark;
+  --color-surface: #131c2e;
+  --color-overlay: rgb(0 0 0 / 0.6);
+  --color-slate-50: #0b1120; --color-slate-100: #1b2537; --color-slate-200: #263247; --color-slate-300: #36445a; --color-slate-400: #64748b; --color-slate-500: #94a3b8; --color-slate-600: #cbd5e1; --color-slate-700: #e2e8f0; --color-slate-800: #f1f5f9; --color-slate-900: #f8fafc; --color-slate-950: #ffffff;
+  --color-red-50: #322231; --color-red-100: #432533; --color-red-200: #5e2a35; --color-red-300: #813039; --color-red-400: #f87171; --color-red-500: #ef4444; --color-red-600: #ef4444; --color-red-700: #f87171; --color-red-800: #fca5a5; --color-red-900: #fecaca; --color-red-950: #fee2e2;
+  --color-orange-50: #33282b; --color-orange-100: #462f29; --color-orange-200: #613a26; --color-orange-300: #864822; --color-orange-400: #fb923c; --color-orange-500: #f97316; --color-orange-600: #f97316; --color-orange-700: #fb923c; --color-orange-800: #fdba74; --color-orange-900: #fed7aa; --color-orange-950: #ffedd5;
+  --color-amber-50: #332e29; --color-amber-100: #453926; --color-amber-200: #604822; --color-amber-300: #845d1c; --color-amber-400: #fbbf24; --color-amber-500: #f59e0b; --color-amber-600: #f59e0b; --color-amber-700: #fbbf24; --color-amber-800: #fcd34d; --color-amber-900: #fde68a; --color-amber-950: #fef3c7;
+  --color-yellow-50: #313129; --color-yellow-100: #423d26; --color-yellow-200: #5c4f21; --color-yellow-300: #7e681b; --color-yellow-400: #facc15; --color-yellow-500: #eab308; --color-yellow-600: #eab308; --color-yellow-700: #facc15; --color-yellow-800: #fde047; --color-yellow-900: #fef08a; --color-yellow-950: #fef9c3;
+  --color-emerald-50: #13323a; --color-emerald-100: #123f40; --color-emerald-200: #12514a; --color-emerald-300: #126a58; --color-emerald-400: #34d399; --color-emerald-500: #10b981; --color-emerald-600: #10b981; --color-emerald-700: #34d399; --color-emerald-800: #6ee7b7; --color-emerald-900: #a7f3d0; --color-emerald-950: #d1fae5;
+  --color-teal-50: #13323f; --color-teal-100: #133e48; --color-teal-200: #135157; --color-teal-300: #146a6a; --color-teal-400: #2dd4bf; --color-teal-500: #14b8a6; --color-teal-600: #14b8a6; --color-teal-700: #2dd4bf; --color-teal-800: #5eead4; --color-teal-900: #99f6e4; --color-teal-950: #ccfbf1;
+  --color-cyan-50: #113245; --color-cyan-100: #103e53; --color-cyan-200: #0f5066; --color-cyan-300: #0c6981; --color-cyan-400: #22d3ee; --color-cyan-500: #06b6d4; --color-cyan-600: #06b6d4; --color-cyan-700: #22d3ee; --color-cyan-800: #67e8f9; --color-cyan-900: #a5f3fc; --color-cyan-950: #cffafe;
+  --color-sky-50: #122f48; --color-sky-100: #123a57; --color-sky-200: #114b6e; --color-sky-300: #10608c; --color-sky-400: #38bdf8; --color-sky-500: #0ea5e9; --color-sky-600: #0ea5e9; --color-sky-700: #38bdf8; --color-sky-800: #7dd3fc; --color-sky-900: #bae6fd; --color-sky-950: #e0f2fe;
+  --color-blue-50: #192a4a; --color-blue-100: #1c325a; --color-blue-200: #213f72; --color-blue-300: #274f92; --color-blue-400: #60a5fa; --color-blue-500: #3b82f6; --color-blue-600: #3b82f6; --color-blue-700: #60a5fa; --color-blue-800: #93c5fd; --color-blue-900: #bfdbfe; --color-blue-950: #dbeafe;
+  --color-indigo-50: #1e2649; --color-indigo-100: #252c59; --color-indigo-200: #2e3570; --color-indigo-300: #3b4190; --color-indigo-400: #818cf8; --color-indigo-500: #6366f1; --color-indigo-600: #6366f1; --color-indigo-700: #818cf8; --color-indigo-800: #a5b4fc; --color-indigo-900: #c7d2fe; --color-indigo-950: #e0e7ff;
+  --color-violet-50: #24254a; --color-violet-100: #2d2a5a; --color-violet-200: #3c3272; --color-violet-300: #4f3c92; --color-violet-400: #a78bfa; --color-violet-500: #8b5cf6; --color-violet-600: #8b5cf6; --color-violet-700: #a78bfa; --color-violet-800: #c4b5fd; --color-violet-900: #ddd6fe; --color-violet-950: #ede9fe;
+  --color-purple-50: #28244a; --color-purple-100: #34295a; --color-purple-200: #462f72; --color-purple-300: #5e3892; --color-purple-400: #c084fc; --color-purple-500: #a855f7; --color-purple-600: #a855f7; --color-purple-700: #c084fc; --color-purple-800: #d8b4fe; --color-purple-900: #e9d5ff; --color-purple-950: #f3e8ff;
+  --color-pink-50: #31223d; --color-pink-100: #432646; --color-pink-200: #5d2b52; --color-pink-300: #803264; --color-pink-400: #f472b6; --color-pink-500: #ec4899; --color-pink-600: #ec4899; --color-pink-700: #f472b6; --color-pink-800: #f9a8d4; --color-pink-900: #fbcfe8; --color-pink-950: #fce7f3;
+  --color-rose-50: #322135; --color-rose-100: #442439; --color-rose-200: #60283e; --color-rose-300: #842e46; --color-rose-400: #fb7185; --color-rose-500: #f43f5e; --color-rose-600: #f43f5e; --color-rose-700: #fb7185; --color-rose-800: #fda4af; --color-rose-900: #fecdd3; --color-rose-950: #ffe4e6;
+  --color-brand-50: #1e2649; --color-brand-100: #252c59; --color-brand-200: #2e3570; --color-brand-300: #3b4190; --color-brand-400: #818cf8; --color-brand-500: #6366f1; --color-brand-600: #6366f1; --color-brand-700: #818cf8; --color-brand-800: #a5b4fc; --color-brand-900: #c7d2fe; --color-brand-950: #e0e7ff;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-slate-50 text-slate-800 antialiased; }
+
+/* Smooth switch between themes (only while toggling, see themeStore). */
+.theme-transition, .theme-transition * {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, fill 0.2s ease !important;
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-surface px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400
+      focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none disabled:bg-slate-100 disabled:text-slate-500;
+  }
+  .label { @apply mb-1 block text-xs font-medium text-slate-600; }
+  .card { @apply rounded-xl border border-slate-200 bg-surface; }
+  .table-th { @apply px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .table-td { @apply px-4 py-3 text-sm; }
+  .prose-text { @apply whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-700; }
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--color-slate-300); border-radius: 8px; }
+
+/* Charts (Recharts): CSS overrides the SVG presentation attributes, so no per-chart props needed. */
+.dark .recharts-cartesian-grid line { stroke: var(--color-slate-200); }
+.dark .recharts-tooltip-cursor { fill: var(--color-slate-100); }
+.dark .recharts-cartesian-axis-tick-value { fill: var(--color-slate-500); }
+.dark .recharts-pie-sector path, .dark .recharts-sector { stroke: var(--color-surface); }
+.dark .recharts-default-tooltip {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-slate-200) !important;
+  color: var(--color-slate-800);
+  border-radius: 8px;
+}
+.dark .recharts-tooltip-label { color: var(--color-slate-800); }
